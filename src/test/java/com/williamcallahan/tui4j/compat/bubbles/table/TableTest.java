@@ -397,7 +397,7 @@ class TableTest {
 
         Table table = Table.create()
                 .height(6)
-                .width(boxWidth)
+                .width(59)
                 .columns(new Column("Name", 25), new Column("Country of Origin", 16), new Column("Dunk-able", 12))
                 .rows(
                         new Row("Chocolate Digestives", "UK", "Yes"),
