@@ -58,77 +58,128 @@ public class Progress implements Model {
         return LAST_ID.incrementAndGet();
     }
 
-    /** Sets the progress bar width. */
+    /**
+     * Sets the progress bar width.
+     * @param width bar width in terminal columns
+     * @return this model for chaining
+     */
     public Progress withWidth(int width) {
         this.width = width;
         return this;
     }
 
-    /** Sets the filled character. */
+    /**
+     * Sets the filled character.
+     * @param full character for the filled portion
+     * @return this model for chaining
+     */
     public Progress withFull(char full) {
         this.full = full;
         return this;
     }
 
-    /** Sets the empty character. */
+    /**
+     * Sets the empty character.
+     * @param empty character for the unfilled portion
+     * @return this model for chaining
+     */
     public Progress withEmpty(char empty) {
         this.empty = empty;
         return this;
     }
 
-    /** Sets the filled color (disables gradient). */
+    /**
+     * Sets the filled color (disables gradient).
+     * @param fullColor color for the filled portion
+     * @return this model for chaining
+     */
     public Progress withFullColor(String fullColor) {
         this.fullColor = fullColor;
         renderer.disableRamp();
         return this;
     }
 
-    /** Sets the empty color. */
+    /**
+     * Sets the empty color.
+     * @param emptyColor color for the unfilled portion
+     * @return this model for chaining
+     */
     public Progress withEmptyColor(String emptyColor) {
         this.emptyColor = emptyColor;
         return this;
     }
 
-    /** Disables percentage display. */
+    /**
+     * Disables percentage display.
+     * @return this model for chaining
+     */
     public Progress withoutPercentage() {
         this.showPercentage = false;
         return this;
     }
 
-    /** Sets whether to show percentage text. */
+    /**
+     * Sets whether to show percentage text.
+     * @param showPercentage whether to display the percentage
+     * @return this model for chaining
+     */
     public Progress withShowPercentage(boolean showPercentage) {
         this.showPercentage = showPercentage;
         return this;
     }
 
-    /** Sets the percentage format string. */
+    /**
+     * Sets the percentage format string.
+     * @param percentFormat format string used to render the percentage
+     * @return this model for chaining
+     */
     public Progress withPercentFormat(String percentFormat) {
         this.percentFormat = percentFormat;
         return this;
     }
 
-    /** Sets the style for percentage text. */
+    /**
+     * Sets the style for percentage text.
+     * @param percentageStyle style applied to the percentage text
+     * @return this model for chaining
+     */
     public Progress withPercentageStyle(Style percentageStyle) {
         this.percentageStyle = percentageStyle;
         return this;
     }
 
-    /** Applies the default gradient. */
+    /**
+     * Applies the default gradient.
+     * @return this model for chaining
+     */
     public Progress withDefaultGradient() {
         return withGradient("#5A56E0", "#EE6FF8");
     }
 
-    /** Configures a color gradient for the filled portion of the bar. */
+    /**
+     * Configures a color gradient for the filled portion of the bar.
+     * @param colorA starting color of the gradient
+     * @param colorB ending color of the gradient
+     * @return this model for chaining
+     */
     public Progress withGradient(String colorA, String colorB) {
         return setRamp(colorA, colorB, false);
     }
 
-    /** Applies the default scaled gradient. */
+    /**
+     * Applies the default scaled gradient.
+     * @return this model for chaining
+     */
     public Progress withDefaultScaledGradient() {
         return withScaledGradient("#5A56E0", "#EE6FF8");
     }
 
-    /** Configures a scaled gradient for the filled portion of the bar. */
+    /**
+     * Configures a scaled gradient for the filled portion of the bar.
+     * @param colorA starting color of the gradient
+     * @param colorB ending color of the gradient
+     * @return this model for chaining
+     */
     public Progress withScaledGradient(String colorA, String colorB) {
         return setRamp(colorA, colorB, true);
     }
@@ -150,82 +201,130 @@ public class Progress implements Model {
         animator.setSpringOptions(frequency, damping);
     }
 
-    /** Returns whether spring options have been customized. */
+    /**
+     * Returns whether spring options have been customized.
+     * @return whether custom spring options have been set
+     */
     public boolean isSpringCustomized() {
         return animator.isSpringCustomized();
     }
 
-    /** Sets the color profile override. */
+    /**
+     * Sets the color profile override.
+     * @param colorProfile color profile used when rendering
+     */
     public void setColorProfile(ColorProfile colorProfile) {
         renderer.setColorProfile(colorProfile);
     }
 
-    /** Returns the progress model id. */
+    /**
+     * Returns the progress model id.
+     * @return this model’s animation identifier
+     */
     public int id() {
         return id;
     }
 
-    /** Returns the bar width. */
+    /**
+     * Returns the bar width.
+     * @return bar width in terminal columns
+     */
     public int width() {
         return width;
     }
 
-    /** Sets the bar width. */
+    /**
+     * Sets the bar width.
+     * @param width bar width in terminal columns
+     */
     public void setWidth(int width) {
         this.width = width;
     }
 
-    /** Returns the filled character. */
+    /**
+     * Returns the filled character.
+     * @return character used for the filled portion
+     */
     public char full() {
         return full;
     }
 
-    /** Returns the empty character. */
+    /**
+     * Returns the empty character.
+     * @return character used for the unfilled portion
+     */
     public char empty() {
         return empty;
     }
 
-    /** Returns the filled color string. */
+    /**
+     * Returns the filled color string.
+     * @return color string for the filled portion
+     */
     public String fullColor() {
         return fullColor;
     }
 
-    /** Returns the empty color string. */
+    /**
+     * Returns the empty color string.
+     * @return color string for the unfilled portion
+     */
     public String emptyColor() {
         return emptyColor;
     }
 
-    /** Returns whether percentage display is enabled. */
+    /**
+     * Returns whether percentage display is enabled.
+     * @return whether percentage text is displayed
+     */
     public boolean showPercentage() {
         return showPercentage;
     }
 
-    /** Returns the percent format string. */
+    /**
+     * Returns the percent format string.
+     * @return format string used to render the percentage
+     */
     public String percentFormat() {
         return percentFormat;
     }
 
-    /** Returns the target percent value. */
+    /**
+     * Returns the target percent value.
+     * @return target progress fraction
+     */
     public double percent() {
         return animator.targetPercent();
     }
 
-    /** Returns the target percent value. */
+    /**
+     * Returns the target percent value.
+     * @return target progress fraction
+     */
     public double targetPercent() {
         return animator.targetPercent();
     }
 
-    /** Returns the current animation tag. */
+    /**
+     * Returns the current animation tag.
+     * @return tag identifying the current animation
+     */
     public int tag() {
         return tag;
     }
 
-    /** Returns the currently displayed percent. */
+    /**
+     * Returns the currently displayed percent.
+     * @return currently displayed progress fraction
+     */
     public double percentShown() {
         return animator.percentShown();
     }
 
-    /** Returns whether the spring animation is active. */
+    /**
+     * Returns whether the spring animation is active.
+     * @return whether the spring animation is active
+     */
     public boolean isAnimating() {
         return animator.isAnimating();
     }
@@ -251,7 +350,11 @@ public class Progress implements Model {
         return viewAs(animator.percentShown());
     }
 
-    /** Renders the progress bar at the provided percent. */
+    /**
+     * Renders the progress bar at the provided percent.
+     * @param percent progress fraction to render
+     * @return rendered progress bar
+     */
     public String viewAs(double percent) {
         return renderer.viewAs(percent, width, full, fullColor,
                 empty, emptyColor, showPercentage, percentFormat, percentageStyle);
