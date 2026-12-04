@@ -9,7 +9,6 @@ import com.williamcallahan.tui4j.compat.lipgloss.color.NoColor;
 import com.williamcallahan.tui4j.compat.x.ansi.Strip;
 import com.williamcallahan.tui4j.term.TerminalInfo;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -388,16 +387,17 @@ class TableTest {
         }
     }
 
-    @Disabled("Upstream test is skipped")
     @Test
     void testViewCenteredInABox() {
+        int boxWidth = 80;
         Style boxStyle = Style.newStyle()
                 .border(Borders.normalBorder())
+                .width(boxWidth)
                 .align(Position.Center);
 
         Table table = Table.create()
                 .height(6)
-                .width(80)
+                .width(boxWidth)
                 .columns(new Column("Name", 25), new Column("Country of Origin", 16), new Column("Dunk-able", 12))
                 .rows(
                         new Row("Chocolate Digestives", "UK", "Yes"),
