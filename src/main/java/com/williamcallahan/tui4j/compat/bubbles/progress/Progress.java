@@ -59,8 +59,9 @@ public class Progress implements Model {
     }
 
     /**
-     * Sets the progress bar width.
-     * @param width bar width in terminal columns
+     * Sets the total width budget, including percentage text. The label is not truncated;
+     * the bar assumes each fill character occupies one terminal column.
+     * @param width total width budget in terminal columns
      * @return this model for chaining
      */
     public Progress withWidth(int width) {
@@ -90,7 +91,7 @@ public class Progress implements Model {
 
     /**
      * Sets the filled color (disables gradient).
-     * @param fullColor color for the filled portion
+     * @param fullColor flat fill color, or null for no flat color
      * @return this model for chaining
      */
     public Progress withFullColor(String fullColor) {
@@ -101,7 +102,7 @@ public class Progress implements Model {
 
     /**
      * Sets the empty color.
-     * @param emptyColor color for the unfilled portion
+     * @param emptyColor empty-cell color, or null for no color
      * @return this model for chaining
      */
     public Progress withEmptyColor(String emptyColor) {
@@ -129,8 +130,9 @@ public class Progress implements Model {
     }
 
     /**
-     * Sets the percentage format string.
-     * @param percentFormat format string used to render the percentage
+     * Sets the format string passed to {@link String#format(String, Object...)} with
+     * a double percentage-point value (fraction multiplied by 100).
+     * @param percentFormat non-null format string, used only when percentage display is enabled
      * @return this model for chaining
      */
     public Progress withPercentFormat(String percentFormat) {
@@ -140,7 +142,7 @@ public class Progress implements Model {
 
     /**
      * Sets the style for percentage text.
-     * @param percentageStyle style applied to the percentage text
+     * @param percentageStyle style applied to the percentage text, or null for no styling
      * @return this model for chaining
      */
     public Progress withPercentageStyle(Style percentageStyle) {
@@ -157,9 +159,9 @@ public class Progress implements Model {
     }
 
     /**
-     * Configures a color gradient for the filled portion of the bar.
-     * @param colorA starting color of the gradient
-     * @param colorB ending color of the gradient
+     * Configures a gradient across the whole bar, of which the filled cells show a prefix.
+     * @param colorA starting RGB color as three- or six-digit hex
+     * @param colorB ending RGB color as three- or six-digit hex
      * @return this model for chaining
      */
     public Progress withGradient(String colorA, String colorB) {
@@ -175,9 +177,10 @@ public class Progress implements Model {
     }
 
     /**
-     * Configures a scaled gradient for the filled portion of the bar.
-     * @param colorA starting color of the gradient
-     * @param colorB ending color of the gradient
+     * Configures a gradient scaled across the filled cells. A single filled cell uses
+     * the midpoint, as it also does for an unscaled gradient.
+     * @param colorA starting RGB color as three- or six-digit hex
+     * @param colorB ending RGB color as three- or six-digit hex
      * @return this model for chaining
      */
     public Progress withScaledGradient(String colorA, String colorB) {
@@ -194,8 +197,8 @@ public class Progress implements Model {
     /**
      * Sets spring animation parameters.
      *
-     * @param frequency spring frequency
-     * @param damping spring damping
+     * @param frequency angular frequency in radians per second
+     * @param damping dimensionless damping ratio (1 is critically damped)
      */
     public void setSpringOptions(double frequency, double damping) {
         animator.setSpringOptions(frequency, damping);
@@ -210,8 +213,8 @@ public class Progress implements Model {
     }
 
     /**
-     * Sets the color profile override.
-     * @param colorProfile color profile used when rendering
+     * Sets the color profile override for bar cells, not the percentage style renderer.
+     * @param colorProfile bar color profile, or null to clear the override
      */
     public void setColorProfile(ColorProfile colorProfile) {
         renderer.setColorProfile(colorProfile);
@@ -226,16 +229,16 @@ public class Progress implements Model {
     }
 
     /**
-     * Returns the bar width.
-     * @return bar width in terminal columns
+     * Returns the total width budget, including percentage text.
+     * @return width budget in terminal columns
      */
     public int width() {
         return width;
     }
 
     /**
-     * Sets the bar width.
-     * @param width bar width in terminal columns
+     * Sets the total width budget; see {@link #withWidth(int)}.
+     * @param width width budget in terminal columns
      */
     public void setWidth(int width) {
         this.width = width;
@@ -258,16 +261,16 @@ public class Progress implements Model {
     }
 
     /**
-     * Returns the filled color string.
-     * @return color string for the filled portion
+     * Returns the stored flat fill color, independent of any active gradient.
+     * @return flat fill color string, possibly null
      */
     public String fullColor() {
         return fullColor;
     }
 
     /**
-     * Returns the empty color string.
-     * @return color string for the unfilled portion
+     * Returns the stored empty color.
+     * @return empty color string, possibly null
      */
     public String emptyColor() {
         return emptyColor;
@@ -275,7 +278,7 @@ public class Progress implements Model {
 
     /**
      * Returns whether percentage display is enabled.
-     * @return whether percentage text is displayed
+     * @return whether percentage display is enabled
      */
     public boolean showPercentage() {
         return showPercentage;
@@ -314,16 +317,17 @@ public class Progress implements Model {
     }
 
     /**
-     * Returns the currently displayed percent.
-     * @return currently displayed progress fraction
+     * Returns the raw spring position, which can overshoot the target.
+     * @return current spring position as a fraction
      */
     public double percentShown() {
         return animator.percentShown();
     }
 
     /**
-     * Returns whether the spring animation is active.
-     * @return whether the spring animation is active
+     * Tests spring position and signed velocity against their stopping tolerances;
+     * this does not indicate whether a frame command is scheduled.
+     * @return whether the spring is outside its stopping tolerances
      */
     public boolean isAnimating() {
         return animator.isAnimating();
@@ -351,9 +355,9 @@ public class Progress implements Model {
     }
 
     /**
-     * Renders the progress bar at the provided percent.
-     * @param percent progress fraction to render
-     * @return rendered progress bar
+     * Renders the bar at the given progress fraction.
+     * @param percent finite fraction from {@code 0.0} (empty) to {@code 1.0} (full)
+     * @return rendered bar followed by the percentage label when enabled
      */
     public String viewAs(double percent) {
         return renderer.viewAs(percent, width, full, fullColor,
@@ -361,9 +365,9 @@ public class Progress implements Model {
     }
 
     /**
-     * Sets the target percent and schedules animation.
+     * Clamps the target to 0–1 and returns a command for the next animation frame.
      *
-     * @param p target percent (0-1)
+     * @param p target progress fraction
      * @return animation command
      */
     public Command setPercent(double p) {
@@ -374,7 +378,7 @@ public class Progress implements Model {
     /**
      * Increments the target percent.
      *
-     * @param v delta percent
+     * @param v change as a fraction of the full scale
      * @return animation command
      */
     public Command incrPercent(double v) {
@@ -384,7 +388,7 @@ public class Progress implements Model {
     /**
      * Decrements the target percent.
      *
-     * @param v delta percent
+     * @param v change as a fraction of the full scale
      * @return animation command
      */
     public Command decrPercent(double v) {
