@@ -13,6 +13,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # setup-gradle's cache cleanup runs the system Gradle with --no-daemon. That client JVM must
+      # match Gradle's default daemon JVM settings, or Gradle forks a single-use daemon and warns.
+      GRADLE_OPTS: -Xms256m -Xmx512m -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError
 
     steps:
       - uses: actions/checkout@v6
