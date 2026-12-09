@@ -14,6 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      # actions/checkout runs `git init`; naming the initial branch removes git's default-branch hint.
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: init.defaultBranch
+      GIT_CONFIG_VALUE_0: dev
       # setup-gradle's cache cleanup runs the system Gradle with --no-daemon. That client JVM must
       # match Gradle's default daemon JVM settings, or Gradle forks a single-use daemon and warns.
       GRADLE_OPTS: -Xms256m -Xmx512m -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError
